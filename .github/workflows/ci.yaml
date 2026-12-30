@@ -3,11 +3,11 @@ name: node js docker ci pipeline
 on:
   push: 
     branches:
-      -master
+      - master
 
 jobs:
   build:
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
     steps:
       - name: checkout Repository
         uses: actions/checkout@v4
@@ -25,5 +25,5 @@ jobs:
 
       - name: build docker image 
         run: |
-          docker build -t node-ci : ${{gitHub.sha }} .
+          docker build -t node-ci:${{ github.sha }} .
           docker images
