@@ -2,7 +2,7 @@ from node:22-alpine
 
 workdir /app
 
-copy package*.json
+copy package*.json ./
 
 run npm ci
 
