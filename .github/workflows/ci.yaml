@@ -79,3 +79,19 @@ jobs:
         run: |
           docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
           docker push $REGISTRY/$REPOSITORY:latest
+
+      - name: Deploy to ECS
+        run: |
+          aws ecs update-service \
+            --cluster node-ci-cluster \
+            --service node-ci-service \
+            --force-new-deployment
+
+      - name: Wait for ECS Deployment
+        run: |
+          aws ecs wait services-stable \
+            --cluster node-ci-cluster \
+            --services node-ci-service
+
+      - name: Deployment Complete
+        run: echo "Successfully deployed Node.js application to AWS ECS!"
