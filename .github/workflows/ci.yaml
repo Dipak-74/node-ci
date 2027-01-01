@@ -84,11 +84,11 @@ jobs:
       - name: Deploy to EC2
         env:
           INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
-          AWS_REGION: ap-southeast-2
-          AWS_ACCOUNT_ID: "674199615213"
+          AWS_REGION: ap-south-1
+          AWS_ACCOUNT_ID: "325676568074"
           IMAGE_TAG: ${{ github.sha }}
         run: |
-          IMAGE_URI="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/node-app:${IMAGE_TAG}"
+          IMAGE_URI="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/node-ci:${IMAGE_TAG}"
 
           COMMANDS=$(jq -n \
             --arg image "$IMAGE_URI" \
@@ -99,8 +99,8 @@ jobs:
                 "set -e",
                 "aws ecr get-login-password --region \($region) | docker login --username AWS --password-stdin \($registry)",
                 "docker pull \($image)",
-                "docker rm -f node-app || true",
-                "docker run -d --restart unless-stopped --name node-app -p 3000:3000 \($image)",
+                "docker rm -f node-ci || true",
+                "docker run -d --restart unless-stopped --name node-ci -p 3000:3000 \($image)",
                 "docker ps"
               ]
             }')
